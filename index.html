@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thrinesh - Software Developer Portfolio</title>
+    <style>
+        :root {
+            --color-primary: #208F8F;
+            --color-dark: #1a1a1a;
+            --color-light: #f5f5f5;
+            --color-text: #333;
+            --color-accent: #2dace8;
+            --color-success: #27ae60;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--color-text);
+            line-height: 1.6;
+            background: var(--color-light);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--color-dark);
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: white;
+            padding: 120px 2rem 60px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero-text .title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            color: #e0f2f1;
+        }
+
+        .hero-text p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--color-primary);
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            object-fit: cover;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 60px 2rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--color-primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .about-text h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(32, 143, 143, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Education Section */
+        .education {
+            background: var(--color-light);
+        }
+
+        /* Languages Section */
+        .languages {
+            background: white;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .language-card {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border-top: 4px solid var(--color-primary);
+            transition: all 0.3s ease;
+        }
+
+        .language-card:hover {
+            box-shadow: 0 5px 20px rgba(32, 143, 143, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .language-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .language-card .proficiency {
+            color: var(--color-accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+
+        /* Experience Section */
+        .experience {
+            background: white;
+        }
+
+        .experience-item {
+            background: #f9f9f9;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-left: 5px solid var(--color-primary);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            box-shadow: 0 5px 20px rgba(32, 143, 143, 0.1);
+            transform: translateX(10px);
+        }
+
+        .experience-item h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .experience-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .experience-meta span {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .experience-item p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: var(--color-light);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(32, 143, 143, 0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-header h3 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+
+        .project-body {
+            padding: 2rem;
+        }
+
+        .project-body p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            background: var(--color-accent);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-date {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            text-align: center;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-content p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .contact-item {
+            padding: 2rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+
+        .contact-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--color-accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text .title {
+                font-size: 1.2rem;
+            }
+
+            .hero-image img {
+                width: 200px;
+                height: 280px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+        }
+
+        .scroll-animate.visible {
+            animation: fadeIn 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">Thrinesh</div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#languages">Languages</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text fade-in">
+                <h1>Pralayakaveri Thrinesh</h1>
+                <p class="title">Software Development Engineer</p>
+                <p>Aspiring Software Developer passionate about building innovative solutions, solving complex problems, and delivering high-quality code. Strong foundation in Java, Python, Frontend Technologies, and Data Structures.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://agi-prod-file-upload-public-main-use1.s3.amazonaws.com/e740f1cd-2657-42f9-82ee-30f770489b88" alt="Thrinesh Profile Photo">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Who I Am</h3>
+                    <p>I'm a Computer Science Engineering student at Audisankara College of Engineering and Technology with a strong passion for software development. With hands-on experience from my internship at KodNest Technologies, I've developed practical skills in building scalable applications and solving real-world problems.</p>
+                    <p>My journey in tech has been driven by curiosity and a commitment to continuous learning. I excel at understanding complex problem statements, breaking them down into manageable components, and delivering elegant solutions.</p>
+                </div>
+                <h3 style="grid-column: 1 / -1; margin-bottom: 1rem;">Key Skills</h3>
+                <div class="skills-grid">
+                    <div class="skill-card">Java</div>
+                    <div class="skill-card">Python</div>
+                    <div class="skill-card">JavaScript</div>
+                    <div class="skill-card">Frontend</div>
+                    <div class="skill-card">Data Structures</div>
+                    <div class="skill-card">Problem Solving</div>
+                    <div class="skill-card">Bug Resolution</div>
+                    <div class="skill-card">SQL</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="education" id="education">
+        <div class="container">
+            <h2>Education</h2>
+            <div class="experience-item scroll-animate">
+                <h3>B.Tech in Computer Science Engineering</h3>
+                <div class="experience-meta">
+                    <span>Audisankara College of Engineering and Technology</span>
+                    <span>Expected Graduation: 2026</span>
+                </div>
+                <p><strong>CGPA: 8.33/10</strong></p>
+                <p style="margin-top: 0.5rem;">Strong academic foundation with consistent performance in core programming concepts including Data Structures, Algorithms, Object-Oriented Programming, Web Development, and Software Engineering principles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section class="languages" id="languages">
+        <div class="container">
+            <h2>Languages Known</h2>
+            <div class="about-content" style="gap: 2rem;">
+                <div class="languages-grid">
+                    <div class="language-card scroll-animate">
+                        <h4>English</h4>
+                        <p class="proficiency">Professional</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="language-card scroll-animate">
+                        <h4>Telugu</h4>
+                        <p class="proficiency">Native</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="language-card scroll-animate">
+                        <h4>Hindi</h4>
+                        <p class="proficiency">Basic/Conversational</p>
+                        <div class="progress-bar">
+                            <div class="progress" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            
+            <div class="experience-item scroll-animate">
+                <h3>Software Development Intern</h3>
+                <div class="experience-meta">
+                    <span>KodNest Technologies, Bengaluru</span>
+                    <span>Jan 2023 - Mar 2023 (4 Months)</span>
+                </div>
+                <p>Acquired practical skills in Java, MySQL, Frontend Technology, and Manual Testing. Contributed to real-world projects and learned directly from industry professionals. Gained hands-on experience in software development life cycle and best practices in code development.</p>
+            </div>
+
+            <div class="experience-item scroll-animate">
+                <h3>Education</h3>
+                <div class="experience-meta">
+                    <span>B.Tech in Computer Science Engineering</span>
+                    <span>Graduation: 2026 | CGPA: 8.33</span>
+                </div>
+                <p><strong>Audisankara College of Engineering and Technology, Nellore</strong></p>
+                <p style="margin-top: 0.5rem;">Strong academic foundation with consistent performance in programming, data structures, algorithms, and software engineering concepts.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card scroll-animate">
+                    <div class="project-header">
+                        <h3>📚 Student Learning Platform</h3>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Educational Web Application</strong></p>
+                        <p>Full-stack Student Learning Platform connecting theoretical concepts with practical skills. Utilized advanced web technologies to create an engaging and accessible digital learning environment for students.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Web Tech</span>
+                            <span class="tech-tag">Frontend</span>
+                        </div>
+                        <p class="project-date">Oct - Nov 2023</p>
+                    </div>
+                </div>
+
+                <div class="project-card scroll-animate">
+                    <div class="project-header">
+                        <h3>🚨 Pothole Detection</h3>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Smart Infrastructure Solution</strong></p>
+                        <p>Intelligent pothole detection system using Python and AI algorithms. Designed to recognize road damage and notify officials for faster response. Integrated AR/VR and web development technologies for effective city infrastructure management.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">AI/ML</span>
+                            <span class="tech-tag">Web Dev</span>
+                        </div>
+                        <p class="project-date">Nov 2024</p>
+                    </div>
+                </div>
+
+                <div class="project-card scroll-animate">
+                    <div class="project-header">
+                        <h3>🐍 Snake Game</h3>
+                    </div>
+                    <div class="project-body">
+                        <p><strong>Just for Fun Project</strong></p>
+                        <p>Classic Snake Game built using Python with Pygame framework. Features smooth controls, collision detection, food spawning mechanics, and score tracking.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Pygame</span>
+                            <span class="tech-tag">Game Dev</span>
+                        </div>
+                        <p class="project-date">Fun Learning Project</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2>Let's Connect</h2>
+            <div class="contact-content">
+                <p>I'm always interested in hearing about new projects and opportunities. Feel free to reach out!</p>
+                
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <a href="mailto:pthrinesh42@gmail.com">pthrinesh42@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📱 Phone</h4>
+                        <a href="tel:+919704258439">+91 97042 58439</a>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Location</h4>
+                        <p>Nellore, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Pralayakaveri Thrinesh. All rights reserved. | Built with HTML, CSS & JavaScript</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-animate').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Active navigation link highlight
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.style.color = 'var(--color-accent)';
+                } else {
+                    link.style.color = 'white';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
